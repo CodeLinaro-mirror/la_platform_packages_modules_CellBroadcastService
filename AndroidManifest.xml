@@ -59,7 +59,7 @@ pixel-onboarding-eng@ and aob-platform-Op@. Please refer b/317302212 for details
         android:persistent="true"
         android:forceQueryable="true"
         android:process="com.android.networkstack.process"
-        android:usesCleartextTraffic="true">
+        android:networkSecurityConfig="@xml/network_security_config">
 
         <service android:name="DefaultCellBroadcastService"
             android:process="com.android.networkstack.process"
