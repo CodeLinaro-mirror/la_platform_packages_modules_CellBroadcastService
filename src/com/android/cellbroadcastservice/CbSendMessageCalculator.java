@@ -16,6 +16,7 @@
 
 package com.android.cellbroadcastservice;
 
+import android.annotation.Hide;
 import android.annotation.IntDef;
 import android.annotation.NonNull;
 import android.content.Context;
@@ -32,10 +33,8 @@ import java.util.stream.Collectors;
  * Calculates whether or not to send the message according to the inputted geofence.
  *
  * Designed to be run multiple times with different calls to #addCoordinate
- *
- * @hide
- *
  */
+@Hide
 public class CbSendMessageCalculator {
 
     @NonNull
