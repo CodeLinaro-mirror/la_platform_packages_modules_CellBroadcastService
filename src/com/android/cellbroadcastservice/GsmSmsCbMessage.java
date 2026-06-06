@@ -25,6 +25,7 @@ import static android.telephony.SmsCbEtwsInfo.ETWS_WARNING_TYPE_TSUNAMI;
 import static com.android.cellbroadcastservice.CellBroadcastMetrics.ERR_GSM_INVALID_GEO_FENCING_DATA;
 import static com.android.cellbroadcastservice.CellBroadcastMetrics.ERR_GSM_UMTS_INVALID_WAC;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.content.Context;
 import android.content.res.Resources;
@@ -491,8 +492,8 @@ public class GsmSmsCbMessage {
 
     /**
      * Part of a GSM SMS cell broadcast message which may trigger geo-fencing logic.
-     * @hide
      */
+    @Hide
     public static final class GeoFencingTriggerMessage {
         /**
          * Indicate the list of active alerts share their warning area coordinates which means the

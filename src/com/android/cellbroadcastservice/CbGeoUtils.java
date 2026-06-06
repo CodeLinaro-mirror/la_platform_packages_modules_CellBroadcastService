@@ -18,6 +18,7 @@ package com.android.cellbroadcastservice;
 
 import static com.android.cellbroadcastservice.CellBroadcastMetrics.ERR_UNEXPECTED_GEOMETRY_FROM_FWK;
 
+import android.annotation.Hide;
 import android.annotation.NonNull;
 import android.telephony.CbGeoUtils.Circle;
 import android.telephony.CbGeoUtils.Geometry;
@@ -161,12 +162,11 @@ public class CbGeoUtils {
     /**
      * Computes the shortest distance of {@code geo} to {@code latLng}.  If {@code geo} does not
      * support this functionality, {@code Optional.empty()} is returned.
-     *
-     * @hide
      * @param geo shape
      * @param latLng point to calculate against
      * @return the distance in meters
      */
+    @Hide
     @VisibleForTesting
     public static Optional<Double> distance(Geometry geo,
             @NonNull LatLng latLng) {
@@ -185,9 +185,8 @@ public class CbGeoUtils {
 
     /**
      * Will be merged with {@code CbGeoUtils.Circle} in future release.
-     *
-     * @hide
      */
+    @Hide
     @VisibleForTesting
     public static class DistanceCircle {
         private final Circle mCircle;
@@ -206,11 +205,11 @@ public class CbGeoUtils {
             return latLng.distance(mCircle.getCenter()) - mCircle.getRadius();
         }
     }
+
     /**
      * Will be merged with {@code CbGeoUtils.Polygon} in future release.
-     *
-     * @hide
      */
+    @Hide
     @VisibleForTesting
     public static class DistancePolygon {
 
@@ -287,9 +286,8 @@ public class CbGeoUtils {
      * @param origin the origin lat lng in which to convert and scale {@code latLng}
      * @param latLng the lat lng need to be converted and scaled.
      * @return a {@link Point} object.
-     *
-     * @hide
      */
+    @Hide
     @VisibleForTesting
     public static Point convertToDistanceFromOrigin(@NonNull final LatLng origin,
             @NonNull final LatLng latLng) {
@@ -301,9 +299,7 @@ public class CbGeoUtils {
         return new Point(x, y);
     }
 
-    /**
-     * @hide
-     */
+    @Hide
     @VisibleForTesting
     public static class Point {
         /**

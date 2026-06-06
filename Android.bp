@@ -14,6 +14,7 @@ java_defaults {
         "framework-annotations-lib",
         "framework-statsd.stubs.module_lib",
         "framework-location.stubs.module_lib",
+        "framework-telecom.stubs.module_lib",
         "unsupportedappusage",
     ],
     sdk_version: "module_current",
@@ -30,6 +31,7 @@ java_defaults {
     optimize: {
         shrink_resources: true,
         proguard_flags_files: ["proguard.flags"],
+        ignore_warnings: false,
     },
     jarjar_rules: "cellbroadcast-jarjar-rules.txt",
     lint: {
@@ -44,6 +46,7 @@ android_app {
     manifest: "AndroidManifest.xml",
     apex_available: ["com.android.cellbroadcast"],
     privapp_allowlist: ":privapp_allowlist_com.android.cellbroadcastservice.xml",
+    preinstall_allowlist: ":preinstalled-packages-com.android.cellbroadcastservice.xml",
     updatable: true,
 }
 
@@ -57,6 +60,7 @@ android_app {
     overrides: ["com.android.cellbroadcast"],
     manifest: "AndroidManifest_Platform.xml",
     privapp_allowlist: ":platform_privapp_allowlist_com.android.cellbroadcastservice.xml",
+    preinstall_allowlist: ":preinstalled-packages-com.android.cellbroadcastservice.xml",
 }
 
 genrule {
@@ -104,5 +108,12 @@ filegroup {
     srcs: [
         "src/**/*.java",
         ":statslog-cellbroadcast-module-java-gen",
+    ],
+}
+
+filegroup {
+    name: "preinstalled-packages-com.android.cellbroadcastservice.xml",
+    srcs: [
+        "sysconfig/preinstalled-packages-com.android.cellbroadcastservice.xml",
     ],
 }
