@@ -16,6 +16,7 @@ android_test {
         "modules-utils-statemachine",
         "truth",
         "testables",
+        "CellBroadcastServiceTestLib",
     ],
     libs: [
         "android.test.runner.stubs.system",
@@ -26,7 +27,6 @@ android_test {
     ],
     srcs: [
         "src/**/*.java",
-        ":cellbroadcast-shared-srcs",
     ],
     compile_multilib: "both",
     jni_libs: [
