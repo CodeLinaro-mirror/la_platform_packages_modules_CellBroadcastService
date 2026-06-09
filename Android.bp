@@ -117,3 +117,12 @@ filegroup {
         "sysconfig/preinstalled-packages-com.android.cellbroadcastservice.xml",
     ],
 }
+
+android_library {
+    name: "CellBroadcastServiceTestLib",
+    defaults: ["CellBroadcastServiceCommon"],
+    manifest: "AndroidManifest_testLib.xml",
+    optimize: {
+        shrink_resources: false,
+    },
+}
