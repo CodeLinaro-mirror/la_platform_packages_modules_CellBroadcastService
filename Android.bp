@@ -8,7 +8,6 @@ java_defaults {
     min_sdk_version: "30",
     srcs: [
         "src/**/*.java",
-        ":statslog-cellbroadcast-module-java-gen",
     ],
     libs: [
         "framework-annotations-lib",
@@ -24,6 +23,7 @@ java_defaults {
         "modules-utils-locallog",
         "modules-utils-preconditions",
         "modules-utils-statemachine",
+        "statslog-cellbroadcast-module",
     ],
     certificate: "platform",
     privileged: true,
@@ -63,22 +63,26 @@ android_app {
     preinstall_allowlist: ":preinstalled-packages-com.android.cellbroadcastservice.xml",
 }
 
-genrule {
-    name: "statslog-cellbroadcast-java-gen",
-    tools: ["stats-log-api-gen"],
-    cmd: "$(location stats-log-api-gen) --java $(out) --module cellbroadcast" +
-        " --javaPackage com.android.cellbroadcastservice --javaClass CellBroadcastStatsLog" +
-        " --minApiLevel 30",
-    out: ["com/android/cellbroadcastservice/CellBroadcastStatsLog.java"],
+java_stats_log_library {
+    name: "statslog-cellbroadcast",
+    module_name: "cellbroadcast",
+    package_name: "com.android.cellbroadcastservice",
+    class_name: "CellBroadcastStatsLog",
+    sdk_version: "system_current",
 }
 
-genrule {
-    name: "statslog-cellbroadcast-module-java-gen",
-    tools: ["stats-log-api-gen"],
-    cmd: "$(location stats-log-api-gen) --java $(out) --module cellbroadcast" +
-        " --javaPackage com.android.cellbroadcastservice --javaClass CellBroadcastModuleStatsLog" +
-        " --minApiLevel 30",
-    out: ["com/android/cellbroadcastservice/CellBroadcastModuleStatsLog.java"],
+java_stats_log_library {
+    name: "statslog-cellbroadcast-module",
+    module_name: "cellbroadcast",
+    package_name: "com.android.cellbroadcastservice",
+    class_name: "CellBroadcastModuleStatsLog",
+    libs: ["framework-statsd.stubs.module_lib"],
+    sdk_version: "module_current",
+    min_sdk_version: "30",
+    apex_available: [
+        "com.android.cellbroadcast",
+        "//apex_available:platform",
+    ],
 }
 
 // used to share common constants between cellbroadcastservice and cellbroadcastreceier
@@ -87,7 +91,6 @@ filegroup {
     srcs: [
         "src/com/android/cellbroadcastservice/SmsCbConstants.java",
         "src/com/android/cellbroadcastservice/CellBroadcastMetrics.java",
-        ":statslog-cellbroadcast-module-java-gen",
     ],
 }
 
@@ -107,7 +110,6 @@ filegroup {
     name: "cellbroadcast-shared-srcs",
     srcs: [
         "src/**/*.java",
-        ":statslog-cellbroadcast-module-java-gen",
     ],
 }
 
