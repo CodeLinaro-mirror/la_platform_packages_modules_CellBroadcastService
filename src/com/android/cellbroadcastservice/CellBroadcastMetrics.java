@@ -236,6 +236,10 @@ public class CellBroadcastMetrics {
             CellBroadcastModuleStatsLog
                     .CELLBROADCAST_UX_REPORTED__ERROR_TYPE__TRANSLATION_ERROR_EXCEPTION;
 
+    public static final int ERRTYPE_TRANSLATION_SOURCE_LANGUAGE_UNDETECTED =
+            CellBroadcastModuleStatsLog
+                    .CELLBROADCAST_UX_REPORTED__ERROR_TYPE__TRANSLATION_ERROR_SOURCE_LANGUAGE_UNDETECTED;
+
     public static final int ERRTYPE_MAP_UNKNOWN =
             CellBroadcastModuleStatsLog
                     .CELLBROADCAST_UX_REPORTED__MAP_ERROR_TYPE__MAP_ERROR_UNKNOWN;
