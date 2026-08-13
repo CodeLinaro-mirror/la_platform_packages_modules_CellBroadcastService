@@ -285,4 +285,42 @@ public class CellBroadcastMetrics {
     public static final int GEO_DATA_TYPE_MULTIPLE =
             CellBroadcastModuleStatsLog
                     .CELLBROADCAST_UX_REPORTED__MAP_GEO_DATA_TYPE__GEO_DATA_TYPE_MULTIPLE;
+    // Values for CellbroadcastDynamicConfigUpdated.outcome
+    public static final int CONFIG_UPDATE_PROCESS_OUTCOME_UNKNOWN =
+            CellBroadcastModuleStatsLog
+                    .CELLBROADCAST_DYNAMIC_CONFIG_UPDATED__OUTCOME__CONFIG_UPDATE_PROCESS_OUTCOME_UNKNOWN;
+    public static final int CONFIG_UPDATE_PROCESS_OUTCOME_SUCCESS =
+            CellBroadcastModuleStatsLog
+                    .CELLBROADCAST_DYNAMIC_CONFIG_UPDATED__OUTCOME__CONFIG_UPDATE_PROCESS_OUTCOME_SUCCESS;
+    public static final int CONFIG_UPDATE_PROCESS_OUTCOME_FAILURE =
+            CellBroadcastModuleStatsLog
+                    .CELLBROADCAST_DYNAMIC_CONFIG_UPDATED__OUTCOME__CONFIG_UPDATE_PROCESS_OUTCOME_FAILURE;
+
+    // Values for CellbroadcastDynamicConfigUpdated.payload_presence
+    public static final int PAYLOAD_PRESENCE_STATE_UNKNOWN =
+            CellBroadcastModuleStatsLog
+                    .CELLBROADCAST_DYNAMIC_CONFIG_UPDATED__PAYLOAD_PRESENCE__PAYLOAD_PRESENCE_STATE_UNKNOWN;
+    public static final int PAYLOAD_PRESENCE_STATE_HAS_CONTENT =
+            CellBroadcastModuleStatsLog
+                    .CELLBROADCAST_DYNAMIC_CONFIG_UPDATED__PAYLOAD_PRESENCE__PAYLOAD_PRESENCE_STATE_HAS_CONTENT;
+    public static final int PAYLOAD_PRESENCE_STATE_NO_CONTENT_DEFAULT =
+            CellBroadcastModuleStatsLog
+                    .CELLBROADCAST_DYNAMIC_CONFIG_UPDATED__PAYLOAD_PRESENCE__PAYLOAD_PRESENCE_STATE_NO_CONTENT_DEFAULT;
+
+    // Values for CellbroadcastDynamicConfigUpdated.failure_reason
+    public static final int CONFIG_UPDATE_FAILURE_REASON_UNKNOWN =
+            CellBroadcastModuleStatsLog
+                    .CELLBROADCAST_DYNAMIC_CONFIG_UPDATED__FAILURE_REASON__CONFIG_UPDATE_FAILURE_REASON_UNKNOWN;
+    public static final int CONFIG_UPDATE_FAILURE_REASON_NONE =
+            CellBroadcastModuleStatsLog
+                    .CELLBROADCAST_DYNAMIC_CONFIG_UPDATED__FAILURE_REASON__CONFIG_UPDATE_FAILURE_REASON_NONE;
+    public static final int CONFIG_UPDATE_FAILURE_REASON_CRC32_MISMATCH =
+            CellBroadcastModuleStatsLog
+                    .CELLBROADCAST_DYNAMIC_CONFIG_UPDATED__FAILURE_REASON__CONFIG_UPDATE_FAILURE_REASON_CRC32_MISMATCH;
+    public static final int CONFIG_UPDATE_FAILURE_REASON_SIZE_DISCREPANCY =
+            CellBroadcastModuleStatsLog
+                    .CELLBROADCAST_DYNAMIC_CONFIG_UPDATED__FAILURE_REASON__CONFIG_UPDATE_FAILURE_REASON_SIZE_DISCREPANCY;
+    public static final int CONFIG_UPDATE_FAILURE_REASON_VERSION_MISMATCH =
+            CellBroadcastModuleStatsLog
+                    .CELLBROADCAST_DYNAMIC_CONFIG_UPDATED__FAILURE_REASON__CONFIG_UPDATE_FAILURE_REASON_VERSION_MISMATCH;
 }
